@@ -1,0 +1,285 @@
+/* ============================================================
+   Design tokens
+   Every color in the site resolves through these variables, so a
+   theme swap is one attribute change on <html data-theme="...">.
+   ============================================================ */
+
+:root {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --nav-height: 4.25rem;
+  --container: 68rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-mid: 320ms;
+  --dur-slow: 560ms;
+}
+
+html[data-theme='light'] {
+  --bg: #faf6ef;
+  --surface: #f1eae0;
+  --text: #262220;
+  --muted: #6b6259;
+  --border: #e5dacb;
+  --accent: #6b4226;
+  --accent-rgb: 107, 66, 38;
+  --shadow: 0 1px 2px rgba(38, 34, 32, 0.04), 0 8px 24px rgba(38, 34, 32, 0.05);
+  --shadow-lift: 0 2px 4px rgba(38, 34, 32, 0.06), 0 14px 36px rgba(38, 34, 32, 0.09);
+}
+
+html[data-theme='dark'] {
+  --bg: #17181b;
+  --surface: #1f2023;
+  --text: #edeae4;
+  --muted: #9a9690;
+  --border: #2c2d30;
+  --accent: #b8825a;
+  --accent-rgb: 184, 130, 90;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.34), 0 14px 36px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================================
+   Reset and base
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchor jumps stop below the fixed nav instead of under it. */
+  scroll-padding-top: var(--nav-height);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color var(--dur-mid) var(--ease), color var(--dur-mid) var(--ease);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: rgba(var(--accent-rgb), 0.22);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   Layout primitives
+   ============================================================ */
+
+/* Content sits above the fixed ambient background layer. */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.section {
+  position: relative;
+  padding-block: 6.5rem;
+  /* Clears the fixed nav when an anchor link jumps here. */
+  scroll-margin-top: var(--nav-height);
+}
+
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.sectionIntro {
+  color: var(--muted);
+  max-width: 46rem;
+  margin-bottom: 3rem;
+}
+
+/* ============================================================
+   Buttons: primary (solid accent) and ghost (transparent, bordered)
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btnPrimary {
+  background-color: var(--accent);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.btnPrimary:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.btnGhost {
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btnGhost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================================================
+   Tag pills: mono, small, accent-tinted at low opacity
+   ============================================================ */
+
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+html[data-theme='dark'] .tag {
+  background-color: rgba(var(--accent-rgb), 0.14);
+}
+
+/* Scroll reveals are handled by Framer Motion. See src/motion/variants.js. */
+
+/* Screen reader only, used for the theme toggle and nav labels. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   Reduced motion: CSS transitions (hover states, card expansion) resolve
+   instantly. The Framer Motion reveals are intentionally left running.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: 4.5rem;
+  }
+}

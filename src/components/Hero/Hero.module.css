@@ -1,0 +1,75 @@
+/* Compact by design: the hero introduces and gets out of the way, rather
+   than filling a whole viewport. */
+.hero {
+  padding-top: calc(var(--nav-height) + 4.5rem);
+  padding-bottom: 4.5rem;
+  scroll-margin-top: var(--nav-height);
+}
+
+/* No clipping mask here on purpose. Fraunces has deep descenders (the g in
+   Raghad) and tall ascenders, and an overflow-hidden wrapper at a tight
+   line-height shears them off. Framer Motion handles the word entrance
+   instead, so nothing needs to be clipped. */
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.5vw, 4.25rem);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.28em;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.06em;
+}
+
+.wordAccent {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.title {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.1rem;
+}
+
+/* Body font, regular weight, muted: deliberately plainer than the title. */
+.subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  max-width: 38rem;
+  margin-bottom: 0.9rem;
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--muted);
+  max-width: 40rem;
+  margin-bottom: 2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + 3rem);
+    padding-bottom: 3.25rem;
+  }
+}

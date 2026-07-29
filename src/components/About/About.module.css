@@ -1,0 +1,111 @@
+.body {
+  font-size: 1.075rem;
+  color: var(--muted);
+  max-width: 46rem;
+  margin-bottom: 2.25rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 3.75rem;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem 1.1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.link:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.linkLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.linkValue {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* ---------- What I bring ---------- */
+
+.impactHeading {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 600;
+  margin-bottom: 1.75rem;
+}
+
+.impactGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.impactItem {
+  display: flex;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 1.3rem 1.35rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  /* No transform/opacity transition here: Framer Motion writes those inline
+     every frame, and a CSS transition on the same properties fights it. */
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-mid) var(--ease);
+}
+
+.impactItem:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.impactIndex {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.9;
+  color: var(--accent);
+  opacity: 0.75;
+}
+
+.impactText {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.impactLabel {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+@media (max-width: 820px) {
+  .impactGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
