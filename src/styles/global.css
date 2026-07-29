@@ -228,8 +228,10 @@ main {
    ============================================================ */
 
 .tag {
-  display: inline-block;
-  padding: 0.2rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.24rem 0.62rem;
   border-radius: 999px;
   background-color: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);

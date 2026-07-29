@@ -1,47 +1,80 @@
+.timelineWrap {
+  position: relative;
+}
+
+/* The single rail every node hangs off. Framer Motion drives the scaleY
+   draw, so no transform or transition is set here. */
+.rail {
+  position: absolute;
+  left: 5px;
+  top: 0.6rem;
+  bottom: 0.8rem;
+  width: 1px;
+  transform-origin: top center;
+  background: linear-gradient(
+    to bottom,
+    var(--border) 0%,
+    var(--border) 92%,
+    transparent 100%
+  );
+}
+
 .timeline {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 1.75rem;
 }
 
-.company {
+.companyItem,
+.roleItem {
   position: relative;
-  padding-left: 2rem;
+  padding-left: 2.25rem;
 }
 
-/* The rail runs down the left edge of each company block. Framer Motion
-   drives the scaleY draw, so no transform or transition is set here. */
-.rail {
+/* Breathing room above a new company, but not before the first one. */
+.companyItem:not(:first-child) {
+  margin-top: 1.5rem;
+}
+
+/* Company nodes are filled; position nodes are hollow. */
+.companyDot {
   position: absolute;
-  left: 5px;
-  top: 0.65rem;
-  bottom: -3rem;
-  width: 1px;
-  transform-origin: top center;
-  background: linear-gradient(
-    to bottom,
-    var(--border) 0%,
-    var(--border) 85%,
-    transparent 100%
-  );
+  left: -1px;
+  top: 0.42rem;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg);
 }
 
-.company:last-child .rail {
-  bottom: 0.5rem;
-}
-
-.marker {
+.roleDot {
   position: absolute;
   left: 0;
-  top: 0.55rem;
+  top: 0.36rem;
   width: 11px;
   height: 11px;
   border-radius: 50%;
   background-color: var(--bg);
   border: 2px solid var(--accent);
+}
+
+/* Accent overlay on the rail between two roles at the same company. Drawn
+   heavier than the rail itself so the promotion reads as one continuous
+   progression rather than two unrelated positions. Kept centered on the same
+   axis as the dots (5.5px). */
+.segment {
+  position: absolute;
+  left: 4.5px;
+  top: 1.1rem;
+  bottom: -1.75rem;
+  width: 2px;
+  border-radius: 1px;
+  background-color: var(--accent);
+  opacity: 0.8;
 }
 
 .companyName {
@@ -54,26 +87,6 @@
   font-size: 0.92rem;
   color: var(--muted);
   max-width: 42rem;
-  margin-bottom: 1.4rem;
-}
-
-.roles {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 1.1rem;
-}
-
-.role {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem 1.35rem;
-  transition: border-color var(--dur-fast) var(--ease);
-}
-
-.role:hover {
-  border-color: var(--accent);
 }
 
 .roleHead {
@@ -82,10 +95,12 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.4rem 1rem;
+  max-width: 52rem;
   margin-bottom: 0.85rem;
 }
 
 .roleTitle {
+  font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 600;
 }
@@ -106,6 +121,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  max-width: 52rem;
 }
 
 .bullets li {
@@ -127,11 +143,8 @@
 }
 
 @media (max-width: 640px) {
-  .company {
-    padding-left: 1.5rem;
-  }
-
-  .role {
-    padding: 1.05rem 1.1rem;
+  .companyItem,
+  .roleItem {
+    padding-left: 1.75rem;
   }
 }

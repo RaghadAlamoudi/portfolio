@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
 import ProjectPreview from './ProjectPreview.jsx';
+import { TagIcon } from '../icons/Icons.jsx';
 import { fadeUp, viewportConfig } from '../../motion/variants.js';
 import styles from './ProjectCard.module.css';
 
@@ -128,6 +129,7 @@ export default function ProjectCard({ project }) {
         <ul className={styles.tags}>
           {project.tags.map((tag) => (
             <li key={tag} className="tag">
+              <TagIcon tag={tag} />
               {tag}
             </li>
           ))}

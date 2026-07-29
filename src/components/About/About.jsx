@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { ImpactIcon } from '../icons/Icons.jsx';
 import { IMPACT, PROFILE } from '../../data/profile.js';
 import { fadeUp, stagger, viewportConfig } from '../../motion/variants.js';
 import styles from './About.module.css';
@@ -67,9 +68,14 @@ export default function About() {
         >
           {IMPACT.map((item, index) => (
             <motion.li key={item.label} className={styles.impactItem} variants={fadeUp}>
-              <span className={styles.impactIndex} aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
+              <div className={styles.impactTop}>
+                <span className={styles.impactIcon} aria-hidden="true">
+                  <ImpactIcon name={item.icon} />
+                </span>
+                <span className={styles.impactIndex} aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
               <p className={styles.impactText}>
                 <strong className={styles.impactLabel}>{item.label}:</strong> {item.text}
               </p>

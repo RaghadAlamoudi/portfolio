@@ -1,12 +1,27 @@
 import { motion } from 'framer-motion';
+import { IconGitHub, IconLinkedIn, IconMail } from '../icons/Icons.jsx';
 import { PROFILE } from '../../data/profile.js';
 import { fadeUp, stagger, viewportConfig } from '../../motion/variants.js';
 import styles from './Contact.module.css';
 
+/**
+ * The icon replaces the plain text label on each card. The label still exists
+ * for screen readers, since an envelope glyph alone says nothing out loud.
+ */
 const CHANNELS = [
-  { label: 'Email', value: PROFILE.email, href: `mailto:${PROFILE.email}` },
-  { label: 'LinkedIn', value: PROFILE.linkedin.label, href: PROFILE.linkedin.href },
-  { label: 'GitHub', value: PROFILE.github.label, href: PROFILE.github.href },
+  { label: 'Email', value: PROFILE.email, href: `mailto:${PROFILE.email}`, Icon: IconMail },
+  {
+    label: 'LinkedIn',
+    value: PROFILE.linkedin.label,
+    href: PROFILE.linkedin.href,
+    Icon: IconLinkedIn,
+  },
+  {
+    label: 'GitHub',
+    value: PROFILE.github.label,
+    href: PROFILE.github.href,
+    Icon: IconGitHub,
+  },
 ];
 
 export default function Contact() {
@@ -45,8 +60,13 @@ export default function Contact() {
               variants={fadeUp}
               {...(channel.label === 'Email' ? {} : { target: '_blank', rel: 'noreferrer' })}
             >
-              <span className={styles.channelLabel}>{channel.label}</span>
-              <span className={styles.channelValue}>{channel.value}</span>
+              <span className={styles.channelIcon} aria-hidden="true">
+                <channel.Icon size={17} />
+              </span>
+              <span className={styles.channelBody}>
+                <span className="srOnly">{channel.label}</span>
+                <span className={styles.channelValue}>{channel.value}</span>
+              </span>
             </motion.a>
           ))}
         </motion.div>

@@ -6,6 +6,24 @@
   scroll-margin-top: var(--nav-height);
 }
 
+/* Text left, abstract mark right. Collapses to one column on smaller screens,
+   where the mark drops below the copy. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.markWrap {
+  display: flex;
+  justify-content: center;
+}
+
 /* No clipping mask here on purpose. Fraunces has deep descenders (the g in
    Raghad) and tall ascenders, and an overflow-hidden wrapper at a tight
    line-height shears them off. Framer Motion handles the word entrance
@@ -28,6 +46,16 @@
   font-style: italic;
   font-weight: 700;
   color: var(--accent);
+}
+
+/* Short accent bar, hero name only. Not a section divider. */
+.underline {
+  display: block;
+  width: 44px;
+  height: 3px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  margin-bottom: 1.35rem;
 }
 
 .title {
@@ -65,6 +93,17 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .markWrap {
+    justify-content: flex-start;
+  }
 }
 
 @media (max-width: 640px) {

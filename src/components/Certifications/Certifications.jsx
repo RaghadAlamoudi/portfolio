@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { IconSeal } from '../icons/Icons.jsx';
 import { CERTIFICATIONS } from '../../data/certifications.js';
 import { fadeUp, stagger, viewportConfig } from '../../motion/variants.js';
 import styles from './Certifications.module.css';
@@ -34,7 +35,10 @@ export default function Certifications() {
               className={styles.card}
               variants={fadeUp}
             >
-              <span className={styles.year}>{certification.year}</span>
+              <span className={styles.year}>
+                <IconSeal size={14} />
+                {certification.year}
+              </span>
               <h3 className={styles.name}>{certification.name}</h3>
               <p className={styles.issuer}>{certification.issuer}</p>
             </motion.article>
