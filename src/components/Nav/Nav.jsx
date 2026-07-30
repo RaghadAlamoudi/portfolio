@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { NAV_LINKS } from '../../data/navLinks.js';
 import { useTheme } from '../../hooks/useTheme.js';
@@ -43,52 +43,15 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const typed = useTypedBrand();
-  const headerRef = useRef(null);
 
-  // Nav background state. Always listening, independent of the menu.
+  // Drives the nav's own blurred background. Unrelated to the menu, which no
+  // longer reacts to scrolling at all.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  // Dismissing the open menu. Only attached while it is open.
-  //
-  // iOS Safari is the reason this is not just one scroll listener. During a
-  // touch drag it can withhold `scroll` on window, so `touchmove` is what
-  // actually catches the gesture there. The document listener uses capture,
-  // since `scroll` does not bubble and would otherwise be a duplicate of the
-  // window one rather than catching scrolls from nested scrollers.
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-
-    const close = () => setMenuOpen(false);
-
-    // Guarded: a tap on the hamburger itself involves tiny finger movement,
-    // which fires touchmove and would slam the menu shut as it opened. A drag
-    // that scrolls the page still closes it via the scroll listeners.
-    const onTouchMove = (event) => {
-      if (headerRef.current?.contains(event.target)) return;
-      close();
-    };
-
-    const onPointerDown = (event) => {
-      if (!headerRef.current?.contains(event.target)) close();
-    };
-
-    window.addEventListener('scroll', close, { passive: true });
-    document.addEventListener('scroll', close, { passive: true, capture: true });
-    document.addEventListener('touchmove', onTouchMove, { passive: true });
-    document.addEventListener('pointerdown', onPointerDown);
-
-    return () => {
-      window.removeEventListener('scroll', close);
-      document.removeEventListener('scroll', close, { capture: true });
-      document.removeEventListener('touchmove', onTouchMove);
-      document.removeEventListener('pointerdown', onPointerDown);
-    };
-  }, [menuOpen]);
 
   // Esc closes the mobile menu.
   useEffect(() => {
@@ -101,9 +64,11 @@ export default function Nav() {
   }, [menuOpen]);
 
   return (
+    <>
     <motion.header
-      ref={headerRef}
-      className={`${styles.header} ${scrolled ? styles.headerScrolled : ''}`}
+      className={`${styles.header} ${scrolled ? styles.headerScrolled : ''} ${
+        menuOpen ? styles.headerOpen : ''
+      }`}
       initial={{ opacity: 0, y: -18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -155,21 +120,36 @@ export default function Nav() {
         </div>
       </nav>
 
-      <div
-        id="mobile-menu"
-        className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}
-        hidden={!menuOpen}
-      >
-        <ul>
-          {NAV_LINKS.map((link) => (
-            <li key={link.id}>
-              <a href={`#${link.id}`} onClick={() => setMenuOpen(false)}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
     </motion.header>
+
+    {/* Standard mobile overlay: a full-page backdrop plus the panel above it.
+        Closing is entirely tap driven (backdrop, link, X button), so nothing
+        here depends on scroll or touch-move events firing.
+
+        Deliberately a sibling of the header, not a child. Framer Motion leaves
+        a transform on the header, and a transformed ancestor becomes the
+        containing block for position: fixed, which sized the backdrop to the
+        header bar instead of the page. */}
+    {menuOpen && (
+      <>
+        <div
+          className={styles.menuBackdrop}
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+        <div id="mobile-menu" className={styles.mobileMenu}>
+          <ul>
+            {NAV_LINKS.map((link) => (
+              <li key={link.id}>
+                <a href={`#${link.id}`} onClick={() => setMenuOpen(false)}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </>
+    )}
+    </>
   );
 }

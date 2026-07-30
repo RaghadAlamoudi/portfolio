@@ -15,7 +15,11 @@
   border-bottom-color: var(--border);
 }
 
+/* Sits above the backdrop so the bar, and the X button in it, stay tappable
+   while the overlay is open. */
 .nav {
+  position: relative;
+  z-index: 50;
   height: var(--nav-height);
   max-width: var(--container);
   margin-inline: auto;
@@ -150,6 +154,12 @@
   display: none;
 }
 
+/* Both only exist while the menu is open, and only on mobile widths. Hidden
+   here so a resize to desktop mid-session cannot leave an overlay stranded. */
+/* Named menuBackdrop, not backdrop: Background.module.css already owns a
+   .backdrop for the ambient blob/grain layer. Modules keep them apart, but the
+   duplicate name is confusing to read and to debug. */
+.menuBackdrop,
 .mobileMenu {
   display: none;
 }
@@ -163,11 +173,36 @@
     display: grid;
   }
 
+  /* The bar is transparent until scrolled, which would let the dark backdrop
+     show through and wash out the close button. Give it the page surface for
+     as long as the menu is open. */
+  .headerOpen {
+    background-color: var(--bg);
+    border-bottom-color: var(--border);
+  }
+
+  /* Covers the whole page. Tapping it closes the menu. */
+  .menuBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 40;
+    animation: backdropIn var(--dur-fast) var(--ease);
+  }
+
+  /* Anchored under the nav bar. Fixed like the header, since it is now a
+     sibling of it rather than sitting inside it. */
   .mobileMenu {
     display: block;
-    background-color: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: blur(12px);
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: var(--bg);
     border-bottom: 1px solid var(--border);
+    animation: panelIn var(--dur-mid) var(--ease);
   }
 
   .mobileMenu ul {
@@ -194,5 +229,25 @@
 
   .mobileMenu a:hover {
     color: var(--accent);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
