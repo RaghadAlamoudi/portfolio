@@ -1,6 +1,10 @@
 # Raghad Alamoudi - Portfolio
 
-Single page portfolio site. React + Vite, plain CSS Modules, no UI dependencies.
+Personal portfolio website for a Senior Data Analyst based in Jeddah, Saudi Arabia.
+
+Live site: https://raghadalamoudi.vercel.app
+
+Built with React and Vite. No UI framework dependencies.
 
 ## Run it
 
@@ -28,8 +32,8 @@ src/
     navLinks.js        Nav anchors
     recommendations.js Empty until the section goes live
   components/      One folder per section, each with its own CSS module
-  hooks/           useTheme, useReveal, useCursorGlow
-  styles/global.css  Design tokens, reset, buttons, tags, reveal classes
+  hooks/           useTheme, useCursorGlow
+  styles/global.css  Design tokens, reset, buttons, tags
 ```
 
 Every color comes from a CSS variable defined in `styles/global.css`, split
@@ -58,14 +62,3 @@ dot-indicator carousel.
 The unused SVG variants (bars, dashboard, pipeline, router) are kept on purpose:
 deleting an `images` entry restores that project's SVG preview with no other
 change.
-
-## The CV
-
-The hero's "Download CV" button serves `public/Raghad-Alamoudi-CV.pdf`. To
-publish a newer version, overwrite that file and keep the filename, since the
-`download` attribute is what names the file a visitor ends up with.
-
-## Things to finish
-
-- The Recommendations section is written and styled but switched off. See the
-  comment block at the top of `src/App.jsx` for the three steps to enable it.
