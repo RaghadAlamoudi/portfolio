@@ -53,9 +53,8 @@ export default function Hero() {
           </motion.p>
 
           <motion.div className={styles.actions} variants={fadeUp}>
-            {/* TODO: drop the CV PDF into /public as Raghad-Alamoudi-CV.pdf.
-                Until then this link 404s, so it is the one thing to wire up
-                before sharing the site. */}
+            {/* Served from public/Raghad-Alamoudi-CV.pdf. To swap in a newer
+                CV, replace that file and keep the name. */}
             <a className="btn btnGhost" href="/Raghad-Alamoudi-CV.pdf" download>
               <IconDownload size={15} />
               Download CV

@@ -59,12 +59,14 @@ The unused SVG variants (bars, dashboard, pipeline, router) are kept on purpose:
 deleting an `images` entry restores that project's SVG preview with no other
 change.
 
+## The CV
+
+The hero's "Download CV" button serves `public/Raghad-Alamoudi-CV.pdf`. To
+publish a newer version, overwrite that file and keep the filename, since the
+`download` attribute is what names the file a visitor ends up with.
+
 ## Things to finish
 
-- **The CV.** The hero's "Download CV" button points at
-  `/Raghad-Alamoudi-CV.pdf`, which does not exist yet. Drop the PDF into
-  `public/` under exactly that name and the button starts working. Until then
-  it 404s, so this is the one thing to fix before sharing the site.
 - `src/data/projects.js`: the Saudi Labor Market card has an `[nbviewer link]`
   entry with `href: null`. It renders as a dashed pending pill until a real
   URL is filled in.
