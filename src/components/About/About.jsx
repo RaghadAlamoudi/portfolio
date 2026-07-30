@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ImpactIcon } from '../icons/Icons.jsx';
+import { IconGitHub, IconLinkedIn, ImpactIcon } from '../icons/Icons.jsx';
 import { IMPACT, PROFILE } from '../../data/profile.js';
 import { fadeUp, stagger, viewportConfig } from '../../motion/variants.js';
 import styles from './About.module.css';
@@ -34,8 +34,13 @@ export default function About() {
               target="_blank"
               rel="noreferrer"
             >
-              <span className={styles.linkLabel}>GitHub</span>
-              <span className={styles.linkValue}>{PROFILE.github.label}</span>
+              <span className={styles.linkIcon} aria-hidden="true">
+                <IconGitHub size={17} />
+              </span>
+              <span className={styles.linkText}>
+                <span className={styles.linkLabel}>GitHub</span>
+                <span className={styles.linkValue}>{PROFILE.github.label}</span>
+              </span>
             </a>
             <a
               className={styles.link}
@@ -43,8 +48,13 @@ export default function About() {
               target="_blank"
               rel="noreferrer"
             >
-              <span className={styles.linkLabel}>LinkedIn</span>
-              <span className={styles.linkValue}>{PROFILE.linkedin.label}</span>
+              <span className={styles.linkIcon} aria-hidden="true">
+                <IconLinkedIn size={17} />
+              </span>
+              <span className={styles.linkText}>
+                <span className={styles.linkLabel}>LinkedIn</span>
+                <span className={styles.linkValue}>{PROFILE.linkedin.label}</span>
+              </span>
             </a>
           </motion.div>
         </motion.div>

@@ -4,6 +4,12 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  /* This layer creates its own stacking context, so mix-blend-mode on the
+     grain composites against whatever is painted *inside here*, not against
+     the body background. Without a background of its own there was nothing to
+     blend with and the grain stayed invisible. Content sits above at z-index 1,
+     so painting the page color here changes nothing else. */
+  background-color: var(--bg);
 }
 
 /* Two large accent blobs, opposite corners. */
@@ -42,18 +48,24 @@ html[data-theme='dark'] .blobBottom {
   opacity: 0.28;
 }
 
-/* Fine grain texture over the whole page. */
+/* Fine grain texture over the whole page.
+   Blend mode is per theme on purpose. `overlay` collapses toward no-op as the
+   backdrop approaches white or black, which left the grain invisible on the
+   light background. `multiply` darkens the near-white page and `screen` lifts
+   the near-black one, so both themes get the same amount of visible texture
+   at the same low opacity. */
 .grain {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0.055;
-  mix-blend-mode: overlay;
+  mix-blend-mode: multiply;
 }
 
 html[data-theme='dark'] .grain {
   opacity: 0.06;
+  mix-blend-mode: screen;
 }
 
 /* Soft accent light that trails the pointer. */

@@ -3,9 +3,9 @@ export const PROFILE = {
   title: 'Senior Data Analyst',
   subtitle: 'Turning raw data into decisions. SQL, Snowflake, Python, Power BI, dbt.',
   heroDescription:
-    'I build production data infrastructure - pipelines, Snowflake governance, agentic automation, and BI systems used by enterprise clients at scale. Based in Jeddah, with a B.Sc. in Artificial Intelligence and a focus on analytics engineering.',
+    'Data infrastructure that actually runs in production. Two years building pipelines, governance systems, and BI for a Saudi loyalty platform. Open to what comes next.',
   about:
-    'Senior Data Analyst based in Jeddah. I have spent the last two years inside a Saudi fintech building the kind of data infrastructure most analysts only read about - production pipelines, Snowflake governance, agentic automation, and BI systems used by enterprise clients at scale. I have a B.Sc. in Artificial Intelligence and I am building toward analytics engineering.',
+    "Two years at a Saudi loyalty platform doing data work that usually takes a whole team. Built the MongoDB to Snowflake pipeline from scratch, designed the company's first governance standards, ran analyses across 11M+ transactions, and shipped agentic automation workflows in n8n. B.Sc. in Artificial Intelligence. Building toward analytics engineering.",
   availability:
     "Whether it's a new role, a collaboration, or just a meaningful conversation - I'd love to hear from you.",
   email: 'RaghadAlamoudi22@gmail.com',
@@ -27,21 +27,21 @@ export const IMPACT = [
   {
     icon: 'layers',
     label: 'End-to-end ownership',
-    text: 'I work across the full data lifecycle - from raw source to decision-ready insight - without needing a team to hand off to.',
+    text: 'Full data lifecycle from raw source to decision-ready insight. No handoffs needed.',
   },
   {
     icon: 'shield',
     label: 'Production-grade thinking',
-    text: 'every project I build is designed as if it will run in production, not just pass a code review.',
+    text: 'Every project built as if it will run in production, not just pass a code review.',
   },
   {
     icon: 'chat',
     label: 'Business fluency',
-    text: 'I translate between data and decisions. I have presented findings to C-suite, built self-service tools for non-technical teams, and designed systems that reduce how often people have to ask the data team for anything.',
+    text: 'Findings presented to C-suite. Self-service tools for non-technical teams. Systems designed so people stop pinging the data team for everything.',
   },
   {
     icon: 'stack',
     label: 'Modern stack',
-    text: 'Snowflake, dbt, Python, Power BI, n8n. I am comfortable in the tools that modern data teams are actually adopting.',
+    text: 'Snowflake, dbt, Python, Power BI, n8n. The tools modern data teams are actually adopting.',
   },
 ];

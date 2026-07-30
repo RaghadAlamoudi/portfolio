@@ -14,9 +14,9 @@
 
 .link {
   display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.75rem 1.1rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 1.1rem;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -30,6 +30,34 @@
   box-shadow: var(--shadow);
 }
 
+.linkIcon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  color: var(--accent);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+html[data-theme='dark'] .linkIcon {
+  background-color: rgba(var(--accent-rgb), 0.14);
+}
+
+.link:hover .linkIcon {
+  background-color: rgba(var(--accent-rgb), 0.2);
+}
+
+.linkText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
 .linkLabel {
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -40,6 +68,7 @@
 }
 
 .linkValue {
+  display: block;
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--text);

@@ -51,7 +51,7 @@
 /* Short accent bar, hero name only. Not a section divider. */
 .underline {
   display: block;
-  width: 44px;
+  width: 68px;
   height: 3px;
   border-radius: 999px;
   background-color: var(--accent);

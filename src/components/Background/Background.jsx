@@ -20,10 +20,23 @@ export default function Background() {
         <filter id="grain-filter">
           <feTurbulence
             type="fractalNoise"
-            baseFrequency="0.82"
+            baseFrequency="0.8"
             numOctaves="4"
             stitchTiles="stitch"
           />
+          {/* Drop the color speckle, then flatten alpha to 1 so the noise is a
+              solid grayscale field. Raw feTurbulence output is semi
+              transparent, which washes the grain out before it ever blends. */}
+          <feColorMatrix type="saturate" values="0" />
+          {/* fractalNoise clusters tightly around mid gray. Stretching the
+              channels widens that into a usable range, otherwise the texture
+              is too flat to read once it is down at 6% opacity. */}
+          <feComponentTransfer>
+            <feFuncR type="linear" slope="2.4" intercept="-0.7" />
+            <feFuncG type="linear" slope="2.4" intercept="-0.7" />
+            <feFuncB type="linear" slope="2.4" intercept="-0.7" />
+            <feFuncA type="linear" slope="0" intercept="1" />
+          </feComponentTransfer>
         </filter>
         <rect width="100%" height="100%" filter="url(#grain-filter)" />
       </svg>

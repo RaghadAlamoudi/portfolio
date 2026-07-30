@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import HeroMark from './HeroMark.jsx';
+import { IconArrowRight, IconDownload } from '../icons/Icons.jsx';
 import { PROFILE } from '../../data/profile.js';
 import { fadeUp, heroStagger, heroWord } from '../../motion/variants.js';
 import styles from './Hero.module.css';
@@ -56,10 +57,12 @@ export default function Hero() {
                 Until then this link 404s, so it is the one thing to wire up
                 before sharing the site. */}
             <a className="btn btnGhost" href="/Raghad-Alamoudi-CV.pdf" download>
+              <IconDownload size={15} />
               Download CV
             </a>
             <a className="btn btnPrimary" href="#contact">
               Get in Touch
+              <IconArrowRight size={15} />
             </a>
           </motion.div>
         </div>

@@ -79,6 +79,7 @@ export default function Contact() {
           viewport={viewportConfig}
         >
           <a className="btn btnPrimary" href={`mailto:${PROFILE.email}`}>
+            <IconMail size={15} />
             Send an email
           </a>
         </motion.div>
