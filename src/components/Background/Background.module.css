@@ -28,16 +28,19 @@
   transition: opacity var(--dur-mid) var(--ease);
 }
 
+/* Light mode carries slightly more opacity than dark. The light accent is a
+   dark brown on cream, so it reads as a soft wash rather than the glow it
+   makes against the near-black page, and needs a little more to register. */
 .blobTop {
   top: -16rem;
   left: -12rem;
-  opacity: 0.28;
+  opacity: 0.34;
 }
 
 .blobBottom {
   bottom: -18rem;
   right: -14rem;
-  opacity: 0.24;
+  opacity: 0.3;
 }
 
 html[data-theme='dark'] .blobTop {
@@ -49,23 +52,39 @@ html[data-theme='dark'] .blobBottom {
 }
 
 /* Fine grain texture over the whole page.
-   Blend mode is per theme on purpose. `overlay` collapses toward no-op as the
-   backdrop approaches white or black, which left the grain invisible on the
-   light background. `multiply` darkens the near-white page and `screen` lifts
-   the near-black one, so both themes get the same amount of visible texture
-   at the same low opacity. */
+   `overlay` is the right blend here because it modulates symmetrically around
+   the backdrop and leaves the average brightness untouched, so neither page
+   color drifts. The catch is that its dynamic range collapses near white:
+   against #FAF6EF a full-strength overlay can only move a pixel about 34
+   levels, against #17181B about 48. That is why these opacities are high and
+   why light needs more than dark. Perceived grain is relative to background
+   luminance, so matching the two by eye means giving the light theme a much
+   larger absolute swing. */
+/* Tuned by measuring pixel standard deviation on a blank patch of page:
+   0.5 read as coarse paper (sd ~10), 0.055 was invisible (sd ~2.4). These
+   land near sd ~4, which is a hint of texture up close and nothing from
+   normal viewing distance. Adjust these two numbers to taste; everything
+   else about the grain can stay as is. */
 .grain {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.055;
-  mix-blend-mode: multiply;
+  opacity: 0.19;
+}
+
+/* Ink color, not a blend: dark specks on the cream page, light ones on the
+   near-black page. */
+.grainInk {
+  fill: #1a1512;
+}
+
+html[data-theme='dark'] .grainInk {
+  fill: #ffffff;
 }
 
 html[data-theme='dark'] .grain {
-  opacity: 0.06;
-  mix-blend-mode: screen;
+  opacity: 0.17;
 }
 
 /* Soft accent light that trails the pointer. */

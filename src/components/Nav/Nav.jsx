@@ -21,10 +21,28 @@ function MoonIcon() {
   );
 }
 
+/* The brand types itself out on load, then keeps a blinking caret. */
+const BRAND_FIRST = 'Raghad ';
+const BRAND_LAST = 'Alamoudi';
+const BRAND_FULL = BRAND_FIRST + BRAND_LAST;
+
+function useTypedBrand(speed = 70) {
+  const [typed, setTyped] = useState(0);
+
+  useEffect(() => {
+    if (typed >= BRAND_FULL.length) return undefined;
+    const timer = setTimeout(() => setTyped((count) => count + 1), speed);
+    return () => clearTimeout(timer);
+  }, [typed, speed]);
+
+  return typed;
+}
+
 export default function Nav() {
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const typed = useTypedBrand();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -51,8 +69,14 @@ export default function Nav() {
       transition={{ duration: 0.5, ease: 'easeOut' }}
     >
       <nav className={styles.nav} aria-label="Main">
-        <a href="#hero" className={styles.brand}>
-          Raghad <em>Alamoudi</em>
+        {/* Real name on the link for assistive tech; the animated copy is
+            decorative so it is not read out character by character. */}
+        <a href="#hero" className={styles.brand} aria-label={BRAND_FULL}>
+          <span className={styles.brandText} aria-hidden="true">
+            {BRAND_FIRST.slice(0, typed)}
+            <em>{BRAND_LAST.slice(0, Math.max(0, typed - BRAND_FIRST.length))}</em>
+          </span>
+          <span className={styles.caret} aria-hidden="true" />
         </a>
 
         <ul className={styles.links}>

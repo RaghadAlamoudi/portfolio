@@ -2,13 +2,14 @@ import { motion } from 'framer-motion';
 import HeroMark from './HeroMark.jsx';
 import { IconArrowRight, IconDownload } from '../icons/Icons.jsx';
 import { PROFILE } from '../../data/profile.js';
-import { fadeUp, heroStagger, heroWord } from '../../motion/variants.js';
+import { fadeUp, heroStagger, heroWord, viewportConfig } from '../../motion/variants.js';
 import styles from './Hero.module.css';
 
 /**
  * The name is the kinetic headline: each word rises into place, word by word.
- * It runs on `animate` rather than `whileInView` because the hero is already
- * in view at load, and it plays exactly once.
+ * The section reveals on `whileInView` with `once: false`, same as every other
+ * section, so it plays on load (it starts in view) and replays whenever you
+ * scroll back up to it.
  */
 const NAME_WORDS = [
   { text: 'Raghad', emphasis: false },
@@ -18,13 +19,18 @@ const NAME_WORDS = [
 export default function Hero() {
   return (
     <section className={styles.hero} id="hero">
-      <motion.div
-        className={`container ${styles.grid}`}
-        variants={heroStagger}
-        initial="hidden"
-        animate="visible"
-      >
-        <div className={styles.copy}>
+      <div className={`container ${styles.grid}`}>
+        {/* Copy and mark reveal as two short chains side by side rather than
+            one long one. A single stagger over the whole section swept in the
+            mark's internal shapes too, which pushed the buttons and the mark
+            to the tail of an ~18 element chain. */}
+        <motion.div
+          className={styles.copy}
+          variants={heroStagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+        >
           <motion.h1 className={styles.name} variants={heroStagger}>
             {NAME_WORDS.map((word) => (
               <motion.span
@@ -64,12 +70,18 @@ export default function Hero() {
               <IconArrowRight size={15} />
             </a>
           </motion.div>
-        </div>
+        </motion.div>
 
-        <motion.div className={styles.markWrap} variants={fadeUp}>
+        <motion.div
+          className={styles.markWrap}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+        >
           <HeroMark />
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }

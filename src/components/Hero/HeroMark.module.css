@@ -5,11 +5,22 @@
   overflow: visible;
 }
 
+/* fill-box makes transform-origin resolve against each shape's own box, which
+   is what lets bars grow from their base and the dot scale about its center. */
+.baseline,
+.bar,
+.ring,
+.ringPulse,
+.dot {
+  transform-box: fill-box;
+}
+
 .baseline {
   stroke: var(--accent);
   stroke-opacity: 0.3;
   stroke-width: 1.2;
   stroke-linecap: round;
+  transform-origin: left center;
 }
 
 .bar {
@@ -17,6 +28,7 @@
   stroke: var(--accent);
   stroke-opacity: 0.45;
   stroke-width: 1.2;
+  transform-origin: bottom center;
 }
 
 .trend {
@@ -33,10 +45,19 @@
   stroke: var(--accent);
   stroke-opacity: 0.35;
   stroke-width: 1.2;
+  transform-origin: center;
+}
+
+.ringPulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  transform-origin: center;
 }
 
 .dot {
   fill: var(--accent);
+  transform-origin: center;
 }
 
 @media (max-width: 900px) {
