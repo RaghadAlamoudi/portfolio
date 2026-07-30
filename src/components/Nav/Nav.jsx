@@ -45,28 +45,49 @@ export default function Nav() {
   const typed = useTypedBrand();
   const headerRef = useRef(null);
 
-  // Scrolling always dismisses the menu, so it can never hang over the page.
-  // Setting it closed when it already is bails out inside React, so this stays
-  // cheap to run on every scroll event.
+  // Nav background state. Always listening, independent of the menu.
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12);
-      setMenuOpen(false);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // A tap anywhere outside the header closes it. pointerdown rather than click
-  // so it fires on touch without waiting for the tap to complete.
+  // Dismissing the open menu. Only attached while it is open.
+  //
+  // iOS Safari is the reason this is not just one scroll listener. During a
+  // touch drag it can withhold `scroll` on window, so `touchmove` is what
+  // actually catches the gesture there. The document listener uses capture,
+  // since `scroll` does not bubble and would otherwise be a duplicate of the
+  // window one rather than catching scrolls from nested scrollers.
   useEffect(() => {
     if (!menuOpen) return undefined;
-    const onPointerDown = (event) => {
-      if (!headerRef.current?.contains(event.target)) setMenuOpen(false);
+
+    const close = () => setMenuOpen(false);
+
+    // Guarded: a tap on the hamburger itself involves tiny finger movement,
+    // which fires touchmove and would slam the menu shut as it opened. A drag
+    // that scrolls the page still closes it via the scroll listeners.
+    const onTouchMove = (event) => {
+      if (headerRef.current?.contains(event.target)) return;
+      close();
     };
+
+    const onPointerDown = (event) => {
+      if (!headerRef.current?.contains(event.target)) close();
+    };
+
+    window.addEventListener('scroll', close, { passive: true });
+    document.addEventListener('scroll', close, { passive: true, capture: true });
+    document.addEventListener('touchmove', onTouchMove, { passive: true });
     document.addEventListener('pointerdown', onPointerDown);
-    return () => document.removeEventListener('pointerdown', onPointerDown);
+
+    return () => {
+      window.removeEventListener('scroll', close);
+      document.removeEventListener('scroll', close, { capture: true });
+      document.removeEventListener('touchmove', onTouchMove);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
   }, [menuOpen]);
 
   // Esc closes the mobile menu.
