@@ -95,18 +95,28 @@
   gap: 0.85rem;
 }
 
-/* Mobile only: the mark moves up between the title and the body copy, instead
-   of trailing the CTA buttons.
-   `.copy` is dissolved with display: contents so its children and the mark
-   become siblings in one flex column. Without that they sit in different
-   containers and `order` cannot interleave them. Desktop keeps the two column
-   grid untouched. */
 @media (max-width: 900px) {
   .grid {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    /* Spacing comes from each element's own margin, so no flex gap here. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .markWrap {
+    justify-content: flex-start;
+  }
+}
+
+/* Reorders the hero on mobile using CSS `order` only - no elements move in
+   the JSX. `.grid` is already CSS Grid (see above), and `order` works on
+   grid items exactly as it does in flexbox, including through an item with
+   `display: contents`: that display value drops .copy's own box but its
+   children still participate as direct grid items, which is what lets order
+   interleave them with the mark. Where two elements share an order value,
+   ties resolve by source order, so "name + title" keeps the h1 above the
+   underline above the role line, and the two paragraphs keep the shorter
+   tagline above the longer description - no extra order values needed. */
+@media (max-width: 768px) {
+  .grid {
     gap: 0;
   }
 
@@ -114,34 +124,24 @@
     display: contents;
   }
 
-  .name {
+  .name,
+  .underline,
+  .title {
     order: 1;
   }
 
-  .underline {
-    order: 2;
-  }
-
-  .title {
-    order: 3;
-  }
-
   .markWrap {
-    order: 4;
-    justify-content: flex-start;
+    order: 2;
     margin-bottom: 1.85rem;
   }
 
-  .subtitle {
-    order: 5;
-  }
-
+  .subtitle,
   .description {
-    order: 6;
+    order: 3;
   }
 
   .actions {
-    order: 7;
+    order: 4;
   }
 }
 
