@@ -27,8 +27,10 @@ export const PROJECTS = [
       'Analyzed 16 quarters of official Saudi labor force data (2021-2025) to examine the employment gap between Saudi nationals and expatriates. Covers unemployment trends, sector distribution, occupation mix, wage gaps, and private sector willingness - with a Vision 2030 Saudization angle. Delivered as both a Python/Plotly notebook and a Power BI dashboard.',
     links: [
       { label: 'GitHub', href: 'https://github.com/RaghadAlamoudi/gastat-labor-market' },
-      // TODO: replace `href: null` with the real nbviewer URL to activate this link.
-      { label: '[nbviewer link]', href: null },
+      {
+        label: 'nbviewer',
+        href: 'https://nbviewer.org/github/RaghadAlamoudi/gastat-labor-market/blob/main/notebooks/02_analyze.ipynb',
+      },
     ],
   },
   {

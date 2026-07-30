@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { NAV_LINKS } from '../../data/navLinks.js';
 import { useTheme } from '../../hooks/useTheme.js';
@@ -43,13 +43,31 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const typed = useTypedBrand();
+  const headerRef = useRef(null);
 
+  // Scrolling always dismisses the menu, so it can never hang over the page.
+  // Setting it closed when it already is bails out inside React, so this stays
+  // cheap to run on every scroll event.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      setMenuOpen(false);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // A tap anywhere outside the header closes it. pointerdown rather than click
+  // so it fires on touch without waiting for the tap to complete.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onPointerDown = (event) => {
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [menuOpen]);
 
   // Esc closes the mobile menu.
   useEffect(() => {
@@ -63,6 +81,7 @@ export default function Nav() {
 
   return (
     <motion.header
+      ref={headerRef}
       className={`${styles.header} ${scrolled ? styles.headerScrolled : ''}`}
       initial={{ opacity: 0, y: -18 }}
       animate={{ opacity: 1, y: 0 }}

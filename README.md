@@ -67,8 +67,5 @@ publish a newer version, overwrite that file and keep the filename, since the
 
 ## Things to finish
 
-- `src/data/projects.js`: the Saudi Labor Market card has an `[nbviewer link]`
-  entry with `href: null`. It renders as a dashed pending pill until a real
-  URL is filled in.
 - The Recommendations section is written and styled but switched off. See the
   comment block at the top of `src/App.jsx` for the three steps to enable it.
