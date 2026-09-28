@@ -6,20 +6,38 @@
   scroll-margin-top: var(--nav-height);
 }
 
-/* Text left, abstract mark right. Collapses to one column on smaller screens,
-   where the mark drops below the copy. */
+/* Text left, abstract mark right, positioned by name rather than by source
+   order - grid-template-areas, not `order` or `display: contents`. Both of
+   those are fine individually, but combined - an `order`-reordered item
+   whose own box has been dissolved by `display: contents` - is exactly the
+   combination with a real history of cross-engine text-wrap bugs, so this
+   avoids it rather than relying on it working everywhere. Every element
+   below is a normal box the whole way down; only which named area it's
+   placed in changes between desktop and mobile. row-gap is separate from
+   column-gap so splitting the copy into two boxes doesn't introduce a gap
+   between them that wasn't there before - each element still carries its
+   own margin-bottom for that spacing, same as always. */
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'copytop mark' 'copybottom mark';
   align-items: center;
-  gap: 3.5rem;
+  column-gap: 3.5rem;
+  row-gap: 0;
 }
 
-.copy {
+.copyTop {
+  grid-area: copytop;
+  min-width: 0;
+}
+
+.copyBottom {
+  grid-area: copybottom;
   min-width: 0;
 }
 
 .markWrap {
+  grid-area: mark;
   display: flex;
   justify-content: center;
 }
@@ -95,53 +113,19 @@
   gap: 0.85rem;
 }
 
+/* Mobile: single column, name/title block above the mark above the rest of
+   the copy. Just a second grid-template-areas declaration - no order, no
+   display: contents, nothing exotic. */
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-areas: 'copytop' 'mark' 'copybottom';
+    row-gap: 0;
   }
 
   .markWrap {
     justify-content: flex-start;
-  }
-}
-
-/* Reorders the hero on mobile using CSS `order` only - no elements move in
-   the JSX. `.grid` is already CSS Grid (see above), and `order` works on
-   grid items exactly as it does in flexbox, including through an item with
-   `display: contents`: that display value drops .copy's own box but its
-   children still participate as direct grid items, which is what lets order
-   interleave them with the mark. Where two elements share an order value,
-   ties resolve by source order, so "name + title" keeps the h1 above the
-   underline above the role line, and the two paragraphs keep the shorter
-   tagline above the longer description - no extra order values needed. */
-@media (max-width: 768px) {
-  .grid {
-    gap: 0;
-  }
-
-  .copy {
-    display: contents;
-  }
-
-  .name,
-  .underline,
-  .title {
-    order: 1;
-  }
-
-  .markWrap {
-    order: 2;
     margin-bottom: 1.85rem;
-  }
-
-  .subtitle,
-  .description {
-    order: 3;
-  }
-
-  .actions {
-    order: 4;
   }
 }
 

@@ -20,14 +20,10 @@ export default function Hero() {
   return (
     <section className={styles.hero} id="hero">
       {/* The scroll trigger lives here, on the outer grid, rather than on
-          .copy below. .copy gets `display: contents` on mobile so its
-          children can be reordered alongside the mark (see the mobile media
-          query in Hero.module.css). An element with `display: contents`
-          generates no box, and IntersectionObserver can never report a
-          boxless element as intersecting - so a `whileInView` trigger placed
-          on .copy itself would never fire on mobile, leaving the whole text
-          column stuck at opacity 0. The outer grid always keeps a real box,
-          so the trigger stays reliable regardless of what happens to .copy. */}
+          either text block below. Grid placement (not display: contents) is
+          what puts the mark between the two text blocks on mobile - see the
+          mobile media query in Hero.module.css - so every child here is a
+          normal box the whole way down. */}
       <motion.div
         className={`container ${styles.grid}`}
         variants={heroStagger}
@@ -35,9 +31,9 @@ export default function Hero() {
         whileInView="visible"
         viewport={viewportConfig}
       >
-        {/* .copy only relays the variant state via `variants` (no trigger of
-            its own) and orchestrates its own children's stagger. */}
-        <motion.div className={styles.copy} variants={heroStagger}>
+        {/* Relays the variant state via `variants` only (no trigger of its
+            own) and orchestrates its own children's stagger. */}
+        <motion.div className={styles.copyTop} variants={heroStagger}>
           <motion.h1 className={styles.name} variants={heroStagger}>
             {NAME_WORDS.map((word) => (
               <motion.span
@@ -56,7 +52,23 @@ export default function Hero() {
           <motion.p className={styles.title} variants={fadeUp}>
             {PROFILE.title}
           </motion.p>
+        </motion.div>
 
+        {/* Kept as its own independent trigger, unchanged: HeroMark has its
+            own internal chain of animated shapes, and folding it into the
+            outer grid's single stagger would push those shapes (and this
+            wrapper) to the tail of one long chain again. */}
+        <motion.div
+          className={styles.markWrap}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+        >
+          <HeroMark />
+        </motion.div>
+
+        <motion.div className={styles.copyBottom} variants={heroStagger}>
           <motion.p className={styles.subtitle} variants={fadeUp}>
             {PROFILE.subtitle}
           </motion.p>
@@ -77,20 +89,6 @@ export default function Hero() {
               <IconArrowRight size={15} />
             </a>
           </motion.div>
-        </motion.div>
-
-        {/* Kept as its own independent trigger, unchanged: HeroMark has its
-            own internal chain of animated shapes, and folding it into the
-            outer grid's single stagger would push those shapes (and this
-            wrapper) to the tail of one long chain again. */}
-        <motion.div
-          className={styles.markWrap}
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportConfig}
-        >
-          <HeroMark />
         </motion.div>
       </motion.div>
     </section>

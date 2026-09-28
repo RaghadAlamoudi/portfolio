@@ -19,7 +19,7 @@ export const RECOMMENDATIONS = [
   {
     id: 'anas-alamoudi',
     name: 'Anas Alamoudi',
-    roleLines: [{ text: 'Engineering Leader, former manager at Resal' }],
+    roleLines: [{ text: 'Chief Technology Officer, Resal' }],
     quote: [
       'I had the pleasure of managing Raghad, and she is one of those professionals you quickly learn you can rely on.',
       "What stood out most to me was her discipline, sense of ownership, and genuine commitment to doing great work. She approaches her responsibilities with care, follows through on what she commits to, and consistently keeps the bigger picture in mind. She is not only focused on completing tasks, but on understanding how her work contributes to the team and the company's overall goals.",

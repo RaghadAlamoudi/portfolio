@@ -114,7 +114,13 @@
   background-color: color-mix(in srgb, var(--bg) 40%, var(--surface));
 }
 
+/* The visible dot stays 7px; ::before grows the actual tap target around it
+   to ~34px without changing how it looks. Missing a 7px target by a few
+   pixels on a phone would otherwise land on the surrounding .dots bar, which
+   has no click handler of its own and bubbles up to the card's onClick -
+   silently opening the card's Read more instead of switching images. */
 .dot {
+  position: relative;
   width: 7px;
   height: 7px;
   padding: 0;
@@ -122,6 +128,12 @@
   border: none;
   background-color: rgba(var(--accent-rgb), 0.25);
   transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.dot::before {
+  content: '';
+  position: absolute;
+  inset: -13px;
 }
 
 .dot:hover {
@@ -227,11 +239,15 @@
   margin-top: 1.1rem;
 }
 
+/* padding-block grows the tap target to ~38px tall without changing the
+   visible text/icon size - was measured at 22px, under any reasonable
+   touch-target minimum. */
 .toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   margin-top: 1.1rem;
+  padding-block: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;

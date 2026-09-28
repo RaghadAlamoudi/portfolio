@@ -90,6 +90,16 @@
   gap: 1.75rem;
   list-style: none;
   padding: 0;
+  /* Pushes the links (and, following it in the flex row, the theme toggle)
+     away from the brand name and over toward the right edge. With
+     justify-content: space-between still set on .nav, an auto margin claims
+     all the free space on this one side first, leaving only the ordinary
+     `gap` between links and the toggle - so the two move right as a group
+     rather than spreading apart from each other.
+     Harmless on mobile: .links is display:none there, so this margin never
+     applies and .nav's space-between keeps spacing the brand and the theme
+     toggle/hamburger apart exactly as before. */
+  margin-left: auto;
 }
 
 /* Nav links: animated underline that grows from the left on hover. */
