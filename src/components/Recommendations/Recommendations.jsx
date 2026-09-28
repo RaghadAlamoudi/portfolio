@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { motion } from 'framer-motion';
-import { IconExternalLink, IconQuote } from '../icons/Icons.jsx';
+import { IconQuote } from '../icons/Icons.jsx';
 import { RECOMMENDATIONS } from '../../data/recommendations.js';
 import { fadeUp, stagger, viewportConfig } from '../../motion/variants.js';
 import styles from './Recommendations.module.css';
@@ -32,6 +32,29 @@ function useRevealFallback(delay = 2500) {
   return forced;
 }
 
+/**
+ * A `quote` entry is either a plain paragraph string, or a labelled list
+ * (Ahmed's five qualities). Index is a safe key here since these arrays are
+ * static content, never reordered or mutated at runtime.
+ */
+function QuoteBody({ paragraphs }) {
+  return paragraphs.map((paragraph, index) => {
+    if (typeof paragraph === 'string') {
+      return <p key={index}>{paragraph}</p>;
+    }
+
+    return (
+      <ul key={index} className={styles.qualitiesList}>
+        {paragraph.items.map((quality) => (
+          <li key={quality.label}>
+            <strong>{quality.label}</strong> {quality.text}
+          </li>
+        ))}
+      </ul>
+    );
+  });
+}
+
 function RecommendationCard({ item, forceVisible }) {
   const [isOpen, setIsOpen] = useState(false);
   const bodyId = useId();
@@ -50,9 +73,7 @@ function RecommendationCard({ item, forceVisible }) {
         id={bodyId}
         className={`${styles.quote} ${isClamped ? styles.quoteClamped : ''}`}
       >
-        {item.quote.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        <QuoteBody paragraphs={item.quote} />
       </blockquote>
 
       {item.expandable && (
@@ -93,18 +114,6 @@ function RecommendationCard({ item, forceVisible }) {
             {line.text}
           </span>
         ))}
-
-        {item.linkedin && (
-          <a
-            className={styles.linkedin}
-            href={item.linkedin}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Read on LinkedIn
-            <IconExternalLink />
-          </a>
-        )}
       </figcaption>
     </motion.figure>
   );

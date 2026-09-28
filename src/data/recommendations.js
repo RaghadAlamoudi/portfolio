@@ -1,19 +1,19 @@
 /**
- * `quote` is an array of paragraphs, rendered as separate <p> tags. Every
- * paragraph is copied word for word from the source text - do not edit,
- * shorten, or "fix" wording here. The only characters intentionally dropped
- * are the wrapping quotation marks each testimonial arrived with, since the
- * card already renders its own quote-mark icon and repeating it as text
- * would double up.
+ * `quote` is an array rendered top to bottom. Each entry is either:
+ *   - a plain string, rendered as a <p>, or
+ *   - { type: 'list', items: [{ label, text }] }, rendered as a list with
+ *     each `label` in semi-bold followed by `text` (used for Ahmed's five
+ *     labelled qualities).
+ * Every word is copied from the source text - do not edit, shorten, or "fix"
+ * wording here. The only characters intentionally dropped are the wrapping
+ * quotation marks each testimonial arrived with, since the card already
+ * renders its own quote-mark icon and repeating it as text would double up.
  *
  * `roleLines` renders top to bottom under the name. Add `small: true` to a
  * line for a smaller, more muted treatment (used for Ahmed's second line).
  *
  * `expandable: true` clamps the quote to ~6 lines behind a Read more toggle.
  * Leave it false for a short quote that should just show in full.
- *
- * `linkedin` renders a "Read on LinkedIn" link when set. Leave it null to
- * omit the link entirely.
  */
 export const RECOMMENDATIONS = [
   {
@@ -28,8 +28,6 @@ export const RECOMMENDATIONS = [
       'I would gladly recommend Raghad to any organization looking for someone who is dependable, driven, collaborative, and genuinely invested in making a meaningful contribution. She would be a valuable addition to any team.',
     ],
     expandable: true,
-    // TODO: paste the real profile URL here to activate the "Read on LinkedIn" link.
-    linkedin: '#',
   },
   {
     id: 'ahmed-alzahri',
@@ -38,10 +36,38 @@ export const RECOMMENDATIONS = [
       { text: 'Chief Human Resources Officer, Saudi Ground Services' },
       { text: 'Wrote this as Training Academy Director', small: true },
     ],
+    // The full letter, minus one sentence giving the dates - the "..." at the
+    // start of the second paragraph marks exactly where that sentence was.
     quote: [
-      'Her accurate approach to documentation, record-keeping, and compliance was impressive. ... She always met or exceeded targets and deadlines.',
+      'This letter is to highly recommend Ms. Raghad Alamoudi for any role that requires exceptional dedication, professionalism, and outstanding communication skills.',
+      '... During her time with the academy, Ms. Raghad consistently demonstrated the following qualities:',
+      {
+        type: 'list',
+        items: [
+          {
+            label: 'Exceptional Customer Service:',
+            text: 'She went above and beyond in handling given tasks efficiently. Her ability to listen, empathize, and find effective solutions was commendable.',
+          },
+          {
+            label: 'Strong Work Ethic:',
+            text: 'Ms. Raghad was always punctual, dependable, and willing to take on additional responsibilities. She always met or exceeded targets and deadlines.',
+          },
+          {
+            label: 'Effective Collaboration:',
+            text: 'She collaborated seamlessly with colleagues, sharing insights and best practices, and was a positive influence on team morale and productivity.',
+          },
+          {
+            label: 'Adaptability:',
+            text: 'In a dynamic industry, Ms. Raghad quickly adapted to changes, learned new tools, and embraced challenges with enthusiasm.',
+          },
+          {
+            label: 'Diligence:',
+            text: 'Her accurate approach to documentation, record-keeping, and compliance was impressive.',
+          },
+        ],
+      },
+      'We believe that Ms. Raghad Alamoudi will excel in any role that values integrity, dedication, and a customer-centric mindset. She has our highest recommendation.',
     ],
-    expandable: false,
-    linkedin: null,
+    expandable: true,
   },
 ];

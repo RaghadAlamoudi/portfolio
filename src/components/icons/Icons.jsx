@@ -129,27 +129,6 @@ export const IconQuote = ({ size = 22, ...rest }) => (
   </svg>
 );
 
-/* Diagonal box-arrow used for outbound links. Duplicated from the inline
-   markup ProjectCard renders for its own links (kept untouched there per its
-   own file) rather than shared, so nothing about ProjectCard changes here. */
-export const IconExternalLink = ({ size = 11, ...rest }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    focusable="false"
-    {...rest}
-  >
-    <path d="M7 17L17 7M8 7h9v9" />
-  </svg>
-);
-
 /* ---------- Buttons ---------- */
 
 export const IconDownload = (props) => (
