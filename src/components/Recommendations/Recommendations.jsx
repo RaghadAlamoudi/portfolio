@@ -1,26 +1,117 @@
-/* ==================================================================
-   RECOMMENDATIONS SECTION - ready to switch on, not live yet.
-
-   To enable:
-     1. Fill the RECOMMENDATIONS array in src/data/recommendations.js.
-     2. In src/App.jsx, uncomment the import and the <Recommendations />
-        tag (it sits between <Certifications /> and <Contact />).
-     3. Add { id: 'recommendations', label: 'Recommendations' } to
-        NAV_LINKS in src/data/navLinks.js.
-
-   The markup below already matches the card styling and the Framer Motion
-   reveal pattern used by the rest of the site, so nothing here should need
-   rewriting.
-   ================================================================== */
-
+import { useEffect, useId, useState } from 'react';
 import { motion } from 'framer-motion';
+import { IconExternalLink, IconQuote } from '../icons/Icons.jsx';
 import { RECOMMENDATIONS } from '../../data/recommendations.js';
 import { fadeUp, stagger, viewportConfig } from '../../motion/variants.js';
 import styles from './Recommendations.module.css';
 
+/**
+ * Safety net for the scroll reveal: if `whileInView` never fires for
+ * whatever reason (a browser without a working IntersectionObserver, the tab
+ * losing focus at the wrong moment, anything), this flips true after a few
+ * seconds so the caller can force full visibility another way.
+ *
+ * This does NOT force visibility by layering an `animate` prop over
+ * `whileInView` - measured that directly and it does not work as you'd
+ * expect. `whileInView`'s "not currently in view" state is not the same as
+ * "inactive", so it keeps holding the hidden variant even once `animate`
+ * says otherwise; the element stayed at opacity 0 long past the fallback
+ * delay. Forcing it instead applies `styles.forceVisible`, a CSS class with
+ * `!important`, which wins the cascade over Framer's inline style
+ * regardless of what Framer's engine is doing internally - a plain style
+ * recalculation, not dependent on animation frames actually running.
+ */
+function useRevealFallback(delay = 2500) {
+  const [forced, setForced] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setForced(true), delay);
+    return () => clearTimeout(timer);
+  }, [delay]);
+
+  return forced;
+}
+
+function RecommendationCard({ item, forceVisible }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const bodyId = useId();
+  const isClamped = item.expandable && !isOpen;
+
+  return (
+    <motion.figure
+      className={`${styles.card} ${forceVisible ? styles.forceVisible : ''}`}
+      variants={fadeUp}
+    >
+      <span className={styles.quoteIcon} aria-hidden="true">
+        <IconQuote size={24} />
+      </span>
+
+      <blockquote
+        id={bodyId}
+        className={`${styles.quote} ${isClamped ? styles.quoteClamped : ''}`}
+      >
+        {item.quote.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </blockquote>
+
+      {item.expandable && (
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-expanded={isOpen}
+          aria-controls={bodyId}
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          {isOpen ? 'Show less' : 'Read more'}
+          <svg
+            className={styles.chevron}
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 9l7 7 7-7" />
+          </svg>
+        </button>
+      )}
+
+      <span className={styles.divider} aria-hidden="true" />
+
+      <figcaption className={styles.attribution}>
+        <span className={styles.name}>{item.name}</span>
+        {item.roleLines.map((line) => (
+          <span
+            key={line.text}
+            className={line.small ? styles.roleSmall : styles.role}
+          >
+            {line.text}
+          </span>
+        ))}
+
+        {item.linkedin && (
+          <a
+            className={styles.linkedin}
+            href={item.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Read on LinkedIn
+            <IconExternalLink />
+          </a>
+        )}
+      </figcaption>
+    </motion.figure>
+  );
+}
+
 export default function Recommendations() {
-  // Renders nothing until there is at least one quote to show.
-  if (RECOMMENDATIONS.length === 0) return null;
+  const forceVisible = useRevealFallback();
 
   return (
     <section className="section" id="recommendations">
@@ -31,11 +122,17 @@ export default function Recommendations() {
           whileInView="visible"
           viewport={viewportConfig}
         >
-          <motion.p className="sectionLabel" variants={fadeUp}>
+          <motion.p
+            className={`sectionLabel ${forceVisible ? styles.forceVisible : ''}`}
+            variants={fadeUp}
+          >
             Recommendations
           </motion.p>
-          <motion.h2 className="sectionTitle" variants={fadeUp}>
-            What people say
+          <motion.h2
+            className={`sectionTitle ${forceVisible ? styles.forceVisible : ''}`}
+            variants={fadeUp}
+          >
+            In their words
           </motion.h2>
         </motion.div>
 
@@ -47,16 +144,7 @@ export default function Recommendations() {
           viewport={viewportConfig}
         >
           {RECOMMENDATIONS.map((item) => (
-            <motion.figure key={item.name} className={styles.card} variants={fadeUp}>
-              <blockquote className={styles.quote}>{item.quote}</blockquote>
-              <figcaption className={styles.attribution}>
-                <span className={styles.name}>{item.name}</span>
-                <span className={styles.role}>
-                  {item.role}
-                  {item.company ? `, ${item.company}` : ''}
-                </span>
-              </figcaption>
-            </motion.figure>
+            <RecommendationCard key={item.id} item={item} forceVisible={forceVisible} />
           ))}
         </motion.div>
       </div>

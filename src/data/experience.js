@@ -34,7 +34,7 @@ export const EXPERIENCE = [
     note: null,
     roles: [
       {
-        title: 'Data Analyst',
+        title: 'Training Coordinator (Data Analysis)',
         period: 'Jul 2023 - Jan 2024',
         bullets: [
           'Built Power BI dashboards on training performance and manpower allocation.',
